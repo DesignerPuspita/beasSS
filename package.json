@@ -1,0 +1,38 @@
+{
+  "name": "beas-cms-frontend-v2",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next build",
+    "postbuild": "cross-env NODE_OPTIONS=--max-old-space-size=1024 next-sitemap --config next-sitemap.config.cjs",
+    "start": "cross-env NODE_OPTIONS=--max-old-space-size=2048 node server.js",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@flaticon/flaticon-uicons": "^3.3.1",
+    "bootstrap": "^5.3.7",
+    "d3": "^7.9.0",
+    "feather-icons": "^4.29.2",
+    "framer-motion": "^11.5.4",
+    "isomorphic-dompurify": "^2.30.0",
+    "next": "15.4.1",
+    "next-sitemap": "^4.2.3",
+    "react": "19.1.0",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "19.1.0",
+    "react-feather": "^2.0.10",
+    "react-google-recaptcha": "^3.1.0",
+    "react-icons": "^5.5.0",
+    "react-intersection-observer": "^9.13.1",
+    "react-slick": "^0.30.2",
+    "slick-carousel": "^1.8.1",
+    "swiper": "^12.0.3",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.7"
+  }
+}
