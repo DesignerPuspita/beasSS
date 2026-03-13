@@ -26,7 +26,7 @@ export default function SEO({
       name: author,
       logo: {
         "@type": "ImageObject",
-        url: `${env.FRONTEND_BASE_URL}/assets/img/logo.png`,
+        url: `${env.FRONTEND_BASE_URL}/assets/images/beas-logo.png`,
       },
     },
     mainEntityOfPage: {

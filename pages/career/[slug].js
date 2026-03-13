@@ -31,6 +31,10 @@ const Page = ({ career, menucareer, contact, careerId, seometadata }) => {
     countrycode: '+91'  // default India
   });
 
+  const [cvName, setCvName] = useState({
+    resume: '',
+  });
+
   const [status, setStatus] = useState('');
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -61,6 +65,11 @@ const Page = ({ career, menucareer, contact, careerId, seometadata }) => {
     setFormData((prev) => ({
       ...prev,
       [name]: files ? files[0] : value
+    }));
+
+    setCvName((prev) => ({
+      ...prev,
+      [name]: files ? files[0].name : value
     }));
   };
 
@@ -321,7 +330,7 @@ const metaAuthor = seometadata?.author
                         className="form-control mb-1"
                       />
                     </div>
-
+                    {cvName.resume && <p className='cv-file-name'>{cvName.resume}</p>}
                     {errors?.resume && (
                       <p className="error_message">{errors.resume[0]}</p>
                     )}
@@ -384,42 +393,50 @@ const metaAuthor = seometadata?.author
 
 export default React.memo(Page);
 
-export async function getServerSideProps({ params }) {
+export async function getStaticPaths() {
+  return {
+    paths: [],
+    fallback: 'blocking',
+  };
+}
+
+export async function getStaticProps({ params }) {
   const { slug } = params;
 
-  const res = await HomeService.menuCareerPage();
-  const menucareer = res.data?.career || [];
+  try {
+    const [menuRes, careerRes, contactRes, homeRes, seoRes] = await Promise.all([
+      HomeService.menuCareerPage(),
+      HomeService.careerPage(),
+      HomeService.contactPage(),
+      HomeService.homePage(),
+      HomeService.seobyslug('career')
+    ]);
 
-  const response = await HomeService.careerPage();
-  const careers = response.data?.careers || [];
+    const menucareer = menuRes?.data?.career || [];
+    const careers = careerRes?.data?.careers || [];
+    const contact = contactRes?.data?.contact || [];
+    const homeData = homeRes?.data || null;
+    const seometadata = seoRes?.data?.seometa || null;
 
-  const result = await HomeService.contactPage();
-  const contact = result.data?.contact || [];
+    const career = careers.find((item) => item.title.toString() === slug);
+    const careerId = career?.id;
 
-  const homeres = await HomeService.homePage();
-  // Find index of current project by matching the ID (slug)
+    if (!career) {
+      return { notFound: true };
+    }
 
-  const career = careers.find((item) => item.title.toString() === slug);
-  const careerId = career?.id;
-
-
-  if (!career) {
     return {
-      notFound: true, // 👈 Triggers 404 page
+      props: {
+        career,
+        menucareer,
+        contact,
+        careerId,
+        seometadata,
+        homeData
+      },
+      revalidate: 600,
     };
+  } catch (error) {
+    return { notFound: true };
   }
-
-  const seobyslug = await HomeService.seobyslug('career');
-  const seometadata = seobyslug?.data?.seometa;
-
-  return {
-    props: {
-      career,
-      menucareer,
-      contact,
-      careerId,
-      seometadata,
-      homeData: homeres?.data || null
-    },
-  };
 }

@@ -8,15 +8,6 @@
   --light-blue-color-veriation: #eff2fb;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --blue-background: #0081D2;
-    --light-blue-background: #F7F9FE;
-
-  }
-}
 a:focus,
 a:focus-visible,
 a:focus-within {
@@ -216,7 +207,7 @@ a {
   text-transform: capitalize;
   margin-top: 20px;
   color: #000;
-  min-height: 76px;
+  min-height:60px;
 }
 
 .award-section ul {
@@ -244,7 +235,7 @@ a {
   font-size: 1rem;
   line-height: 26px;
   letter-spacing: 0%;
-  padding: 12px 0;
+  padding:0;
 }
 
 .btn-primary-blue {
@@ -323,7 +314,9 @@ a {
 
 .bnr-txt {
   width: 52%;
-  padding: 122px 0px 114px 0px;
+  padding: 122px 0px 114px 50px;
+  position: relative;
+  z-index: 9999!important;
 }
 
 .bnr-txt h1 {
@@ -342,7 +335,7 @@ a {
   font-size: 21px;
   line-height: 32px;
   color: #FFFFFF;
-  margin-bottom: 43px;
+  margin-top:20px;
 }
 
 .bnr-btn {
@@ -372,6 +365,7 @@ a {
   transition: all 0.4s cubic-bezier(0.42, 0, 0.58, 1);
   text-decoration: none;
   background: transparent;
+  z-index: 999;
 }
 
 /* .thar-three:before {
@@ -1132,11 +1126,12 @@ img.port-shw {
   align-items: flex-start;
   background: #F2F2F2;
   flex-wrap: wrap;
+  cursor: default;
 }
 
 .port-tags h4 {
   display: block;
-  padding: 7px 7px 7px 15px;
+  padding: 7px 7px 7px 7px;
   font-style: normal;
   font-weight: 400;
   font-size: 11px;
@@ -1327,7 +1322,7 @@ img.port-shw {
   width: 100%;
   border-width: 0 0 0 2px;
   border-style: solid;
-  border-color: #dcdcdc;
+  border-color: transparent;
   outline: none;
   text-align: left;
   cursor: pointer;
@@ -2328,7 +2323,7 @@ input::placeholder {
 
 .carousel-control-next,
 .carousel-control-prev {
-  z-index: 99 !important;
+  z-index: 9 !important;
 }
 
 .upload-btn-wrapper {
@@ -4515,3 +4510,37 @@ transform-origin: 0 0;}
 .slick-prev {
   left: -45px !important;
 }
+.cv-file-name{word-break: break-all;
+  position: absolute;
+  max-width: 150px;}
+
+  .carousel-control-next, .carousel-control-prev{width:30px; height:30px;
+  top:50%;}
+  .process-txt .tab{position: relative;}
+  .tab::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;         
+    left: -3px;
+    width: 2px;
+    background: #dcdcdc;
+    z-index: 0;
+  }
+.testimonial .slick-next:before, .testimonial .slick-prev:before {
+  font-size: 30px !important;
+  color: #ffffff !important;
+  background: transparent;
+}
+  
+/* NProgress Customization */
+#nprogress .bar {
+  background: #0081D2 !important;
+  height: 3px !important;
+}
+
+#nprogress .peg {
+  box-shadow: 0 0 10px #0081D2, 0 0 5px #0081D2 !important;
+}
+
+.hm-banner-carousal .carousel-indicators{display:none;}

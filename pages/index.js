@@ -141,7 +141,8 @@ const finalServices = useMemo(() => {
                                 />
                                 <div className="srvc-bxtx">
                                   <h3 className='text-center'>{item?.name}</h3>
-                                  <p className='service-hm-desc text-center'>{descriptionText}</p>
+                                  {/* <p className='service-hm-desc text-center'>{descriptionText}</p> */}
+                                  <p className='service-hm-desc text-center' dangerouslySetInnerHTML={{ __html: descriptionText }} />
                                   {/* <div class="d-flex justify-content-center"><div class="post-job-btn">Read More</div></div> */}
                                   <p className='blue-text text-center'><u>Read More...</u></p>
                                 </div>
@@ -165,7 +166,8 @@ const finalServices = useMemo(() => {
             <div className="container">
               <div className="serv-head stat-head">
                 <h2>{homeData?.aboutus?.name}</h2>
-                <p>{aboutuspreviewText} <Link href={`/about`} className='blue-text'>
+                <p dangerouslySetInnerHTML={{ __html: aboutuspreviewText }} />
+                <p><Link href={`/about`} className='blue-text'>
                   <u>Read More...</u>
                 </Link></p>
               </div>

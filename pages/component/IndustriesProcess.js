@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { env } from '../../util/constants/common';
 import Link from 'next/link';
 
-const IndustriesProcess = ({pageTitle, pageDesc, industryData=[]}) => {
+const IndustriesProcess = ({ pageTitle, pageDesc, industryData = [] }) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const tabs = industryData;
     const activeTab = tabs[activeIndex];
@@ -27,7 +27,7 @@ const IndustriesProcess = ({pageTitle, pageDesc, industryData=[]}) => {
                         <p>{pageDesc}</p>
                     </div>
                 </div>
-                
+
                 <div className="process-inr">
                     <div className="container">
                         <div className="process-txt">
@@ -39,7 +39,10 @@ const IndustriesProcess = ({pageTitle, pageDesc, industryData=[]}) => {
                                         className={`tablinks ${index === activeIndex ? "activen" : ""}`}
                                         onClick={() => setActiveIndex(index)}
                                     >
-                                        {index + 1}. {tab.name}
+                                        <div className="tab-label">
+                                            <span className="tab-index">{index + 1}.</span>
+                                            <span className="d-none d-md-inline-block">{tab.name}</span>
+                                        </div>
                                     </button>
                                 ))}
                             </div>
@@ -79,7 +82,7 @@ const IndustriesProcess = ({pageTitle, pageDesc, industryData=[]}) => {
                         </div>
                     </div>
                 </div>
-                
+
             </div>
         </>
     )

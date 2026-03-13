@@ -65,14 +65,14 @@ const Header = ({ homeData, loading  }) => {
               style={{ maxHeight: '100px' }}
               navbarScroll
             >
-               <Link href="#" className="nav-link">
+               <Link href="/" className="nav-link">
                     HOME
                   </Link>
                   <NavDropdown
-                        title="services"
+                        title="Services"
                         id="navbarScrollingDropdown"
                       >
-                  <Link href="#" className="nav-link">
+                  <Link href="services" className="nav-link">
                     Loading..
                   </Link>
                   </NavDropdown>
@@ -80,26 +80,26 @@ const Header = ({ homeData, loading  }) => {
                         title="Industries"
                         id="navbarScrollingDropdown"
                       >
-                  <Link href="#" className="nav-link">
+                  <Link href="industries" className="nav-link">
                   Loading..
                   </Link>
                   </NavDropdown>
-                  <Link href="#" className="nav-link">
+                  <Link href="skills" className="nav-link">
                     SKILLS
                   </Link>
-                  <Link href="#" className="nav-link">
+                  <Link href="casestudy/lender1" className="nav-link">
                     CASE STUDIES
                   </Link>
-                  <Link href="#" className="nav-link">
+                  <Link href="career" className="nav-link">
                     CAREER
                   </Link>
-                  <Link href="#" className="nav-link">
+                  <Link href="about" className="nav-link">
                     ABOUT US
                   </Link>
-                  <Link href="#" className="nav-link">
+                  <Link href="contact" className="nav-link">
                     CONTACT US
                   </Link>
-                  <Link href="#" className="nav-link">
+                  <Link href="blogs" className="nav-link">
                     BLOGS
                   </Link>
             </Nav>
@@ -179,6 +179,10 @@ const Header = ({ homeData, loading  }) => {
   }, [homeData]);
   
   //////////////////////////////////////////
+  const isDesktop = () => typeof window !== "undefined" && window.innerWidth >= 992;
+  const [expanded, setExpanded] = useState(false);
+  const closeNavbar = () => setExpanded(false);
+  //////////////////////////////////////////
 
   return (
     <>
@@ -207,7 +211,7 @@ const Header = ({ homeData, loading  }) => {
         </Container>
       </section>
 
-      <Navbar expand="lg" className="bg-white p-4">
+      <Navbar expand="lg" className="bg-white p-4" expanded={expanded} onToggle={(val) => setExpanded(val)}>
         <Container>
           <Navbar.Brand href="/">
             <Image
@@ -236,18 +240,28 @@ const Header = ({ homeData, loading  }) => {
                       <NavDropdown
                         title="Industries"
                         id="navbarScrollingDropdown"
-                        key={index}
                         show={showIndustry}
-                        onMouseEnter={() => setIndustryShow(true)}
-                        onMouseLeave={() => setIndustryShow(false)}
+                        onToggle={(isOpen) => {
+                          if (!isDesktop()) {
+                            setIndustryShow(isOpen);
+                          }
+                        }}
+                        onMouseEnter={() => {
+                          if (isDesktop()) setIndustryShow(true);
+                        }}
+                        onMouseLeave={() => {
+                          if (isDesktop()) setIndustryShow(false);
+                        }}
                       >
                         {homeData?.industries?.children?.map((child, i) => (
-                          // <NavDropdown.Item href={`/industries/${child.slug}`} key={i}>
-                          //   {child.name}
-                          // </NavDropdown.Item>
-                          <Link href={`/industries/${child.slug}`} className="dropdown-item">
-                          {child.name}
-                        </Link>
+                          <Link
+                            key={i}
+                            href={`/industries/${child.slug}`}
+                            className="dropdown-item"
+                            onClick={closeNavbar}
+                          >
+                            {child.name}
+                          </Link>
                         ))}
                       </NavDropdown>
                     );
@@ -261,19 +275,28 @@ const Header = ({ homeData, loading  }) => {
                         title="Services"
                         id="services-menu"
                         show={showService}
-                        onMouseEnter={() => setServiceShow(true)}
-                        onMouseLeave={() => setServiceShow(false)}
+                        onToggle={(isOpen) => {
+                          if (!isDesktop()) {
+                            setServiceShow(isOpen);
+                          }
+                        }}
+                        onMouseEnter={() => {
+                          if (isDesktop()) setServiceShow(true);
+                        }}
+                        onMouseLeave={() => {
+                          if (isDesktop()) setServiceShow(false);
+                        }}
                       >
-
                         {finalServices?.map((item, index) => (
-                          // <NavDropdown.Item href={`/services/${item.slug}`} key={index}>
-                          //   {item.name}
-                          // </NavDropdown.Item>
-                          <Link href={`/services/${item.slug}`} className="dropdown-item">
-                          {item.name}
-                        </Link>
+                          <Link
+                            key={index}
+                            href={`/services/${item.slug}`}
+                            className="dropdown-item"
+                            onClick={closeNavbar}
+                          >
+                            {item.name}
+                          </Link>
                         ))}
-
                       </NavDropdown>
 
                     );
@@ -285,7 +308,7 @@ const Header = ({ homeData, loading  }) => {
                       // <Nav.Link href={`/${item.slug}/${casestudy.slug}`} key={index}>
                       //   {item.name}
                       // </Nav.Link>
-                      <Link href={`/${item.slug}/${casestudy.slug}`} className="nav-link">
+                      <Link href={`/${item.slug}/${casestudy.slug}`} className="nav-link" onClick={closeNavbar}>
                       {item.name}
                     </Link>
                     );
@@ -296,7 +319,7 @@ const Header = ({ homeData, loading  }) => {
                     // <Nav.Link href={`/${item.slug}`} key={index}>
                     //   {item.name}
                     // </Nav.Link>
-                    <Link href={`/${item.slug}`} className="nav-link">
+                    <Link href={`/${item.slug}`} className="nav-link" onClick={closeNavbar}>
                     {item.name}
                   </Link>
                   );
@@ -341,8 +364,8 @@ const Header = ({ homeData, loading  }) => {
 </div> */}
 
 
-      <div class="wpp-iicon" >
-        <div class="emblem">
+      <div className="wpp-iicon" >
+        <div className="emblem">
           <svg viewBox="0 0 200 200">
             <defs>
               <path

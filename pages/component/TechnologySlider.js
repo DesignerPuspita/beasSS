@@ -3,24 +3,44 @@
 import { useState, useEffect } from "react";
 import React from "react";
 
-const ITEMS_PER_ROW = 5;
-const ROWS_VISIBLE = 2;
-const ITEMS_PER_PAGE = ITEMS_PER_ROW * ROWS_VISIBLE;
-const AUTO_SCROLL_DELAY = 7000; // 5 seconds
+const AUTO_SCROLL_DELAY = 7000;
 
 export default function TechnologySlider({ children }) {
   const items = React.Children.toArray(children);
 
   const [page, setPage] = useState(0);
+  const [itemsPerPage, setItemsPerPage] = useState(10); // default desktop
+
+  // Handle responsive items per page
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        setItemsPerPage(3); 
+      } else {
+        setItemsPerPage(10); 
+      }
+    };
+
+    handleResize(); // initial check
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   if (items.length === 0) return null;
 
+  // Create pages dynamically
   const pages = [];
-  for (let i = 0; i < items.length; i += ITEMS_PER_PAGE) {
-    pages.push(items.slice(i, i + ITEMS_PER_PAGE));
+  for (let i = 0; i < items.length; i += itemsPerPage) {
+    pages.push(items.slice(i, i + itemsPerPage));
   }
 
   const maxPage = pages.length - 1;
+
+  // Reset page when layout changes
+  useEffect(() => {
+    setPage(0);
+  }, [itemsPerPage]);
 
   // Auto scroll
   useEffect(() => {
@@ -47,10 +67,10 @@ export default function TechnologySlider({ children }) {
         <div
           className="technology-slider"
           style={{
-            transform: `translateX(-${page * 100}%)`
+            transform: `translateX(-${page * 100}%)`,
           }}
         >
-          {pages?.map((pageItems, index) => (
+          {pages.map((pageItems, index) => (
             <div className="technology-page" key={index}>
               {pageItems}
             </div>

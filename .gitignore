@@ -5,6 +5,7 @@ node_modules/
 .next/
 out/
 util/constants/common.js
+package.json
 # misc
 .DS_Store
 .env

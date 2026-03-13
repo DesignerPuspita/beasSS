@@ -59,7 +59,8 @@ const Indutries = ({ industries, seometadata }) => {
             <Col>
               <div className="about_texts">
                 <h1>{industries?.menu_contents?.short_desc}</h1>
-                <p>{industries?.menu_contents?.description}</p>
+                {/* <p>{industries?.menu_contents?.description}</p> */}
+                <p dangerouslySetInnerHTML={{ __html: industries?.menu_contents?.description }} />
               </div>
             </Col>
           </Row>
@@ -68,24 +69,27 @@ const Indutries = ({ industries, seometadata }) => {
           <div className="container">
             <div className="row">
               <div className="col-lg-12">
-                <div className="ser_rea services_sec">
+                <div className="ser_rea services_sec pt-0">
                   {industryList?.map((item, index) => {
-                    const isEven = index % 2 !== 0;
+                    const isOddRow = index % 2 === 0; // 0,2,4 => row 1,3,5
 
                     return (
-                      <div className="row no-gutters" key={index}>
-                        {isEven ? (
+                      <div className="row no-gutters align-items-center" key={index}>
+                        {isOddRow ? (
                           <>
-                            <div className="col-lg-6 col-12">
+
+                            <div className="col-lg-6 col-12 order-lg-2 order-2">
                               <div className="services-text">
                                 <h2>{item?.name}</h2>
-                                <p>{stripHtml(item?.description)}</p>
+                                <p dangerouslySetInnerHTML={{ __html: item?.description }} />
                                 <Link href={`/industries/${item?.slug}`} className="services-btn proc-btn thar-three4">
                                   Read More
                                 </Link>
                               </div>
                             </div>
-                            <div className="col-lg-6 col-12">
+
+                            {/* IMAGE */}
+                            <div className="col-lg-6 col-12 order-lg-1 order-1">
                               <div className="mediaimg">
                                 <Image
                                   width={600}
@@ -100,7 +104,19 @@ const Indutries = ({ industries, seometadata }) => {
                           </>
                         ) : (
                           <>
-                            <div className="col-lg-6 col-12">
+
+                            <div className="col-lg-6 col-12 order-lg-1 order-2">
+                              <div className="services-text">
+                                <h2>{item?.name}</h2>
+                                <p dangerouslySetInnerHTML={{ __html: item?.description }} />
+                                <Link href={`/industries/${item?.slug}`} className="services-btn proc-btn thar-three4">
+                                  Read More
+                                </Link>
+                              </div>
+                            </div>
+
+                            {/* IMAGE */}
+                            <div className="col-lg-6 col-12 order-lg-2 order-1">
                               <div className="mediaimg">
                                 <Image
                                   width={600}
@@ -112,22 +128,13 @@ const Indutries = ({ industries, seometadata }) => {
                                 />
                               </div>
                             </div>
-                            <div className="col-lg-6 col-12">
-                              <div className="services-text">
-                                <h2>{item?.name}</h2>
-                                <p>{stripHtml(item?.description)}</p>
-                                <Link href={`/industries/${item?.slug}`} className="services-btn proc-btn thar-three4">
-                                  Read More
-                                </Link>
-                              </div>
-                            </div>
                           </>
                         )}
                       </div>
                     );
                   })}
-
                 </div>
+
 
               </div>
             </div>
@@ -167,12 +174,12 @@ export async function getStaticProps() {
     const [homeres, industryRes, seoRes] = await Promise.all([
       HomeService.homePage(),
       HomeService.menuIndustryPage(),
-      HomeService.seobyslug('blogs')
+      HomeService.seobyslug('industries')
     ]);
 
     return {
       props: {
-        industries : industryRes.data?.industries || [],
+        industries: industryRes.data?.industries || [],
         seometadata: seoRes?.data?.seometa || null,
         homeData: homeres?.data || null
       },

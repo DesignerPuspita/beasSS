@@ -115,7 +115,7 @@ const ContactUs = ({ contactus, faqs, seometadata }) => {
           fileInputRef.current.value = null;
         }
       } else {
-        setStatus(``);
+        setStatus(`❌ Message not sent.`);
         setErrors(result.error);
       }
     } catch (err) {
@@ -244,7 +244,7 @@ const ContactUs = ({ contactus, faqs, seometadata }) => {
                 <div className="contact_right_box">
                   <div className='contact_form_add_heading'>
                     {[
-                      { icon: 'add2.png', title: 'Address', text: contactus?.address },
+                      { icon: 'add2.png', title: 'Address', text: <div dangerouslySetInnerHTML={{ __html: contactus?.address }} /> },
                       { icon: 'add3.png', title: 'Email', text: contactus?.email },
                       { icon: 'add1.png', title: 'Mobile', text: `${contactus?.phone} ${contactus?.mobile}` }
                     ]?.map((item, index) => (

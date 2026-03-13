@@ -12,6 +12,7 @@ const BannerSlider = ({ bannerSlide }) => {
 
   return (
     <>
+    <div className='hm-banner-carousal'>
       <Carousel slide={true} fade={false} interval={3000}>
         {bannerSlide?.map((item, index) => {
           const descriptionText = item?.description;
@@ -35,7 +36,8 @@ const BannerSlider = ({ bannerSlide }) => {
                       <div className="container">
                         <div className="bnr-txt">
                           <p>{item?.slug}</p>
-                          <h1 className="drop_ani">{item?.title}</h1>
+                          {/* <h1 className="drop_ani">{item?.title}</h1> */}
+                          <h1 className="drop_ani"><div dangerouslySetInnerHTML={{ __html: item?.title }} /></h1>
                           <p>
                             {/* <div className='fw-300' dangerouslySetInnerHTML={{ __html: descriptionText }} /> */}
                             {descriptionText}
@@ -75,7 +77,7 @@ const BannerSlider = ({ bannerSlide }) => {
           );
         })}
       </Carousel>
-
+      </div>
     </>
   )
 }

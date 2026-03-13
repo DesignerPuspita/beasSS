@@ -259,7 +259,16 @@ const Page = ({ slug, seometadata, allclient }) => {
 };
 
 export default React.memo(Page);
-export async function getServerSideProps({ params }) {
+
+
+export async function getStaticPaths() {
+  return {
+    paths: [],
+    fallback: 'blocking',
+  };
+}
+
+export async function getStaticProps({ params }) {
   const { slug } = params;
 
   try {
@@ -274,8 +283,9 @@ export async function getServerSideProps({ params }) {
         seometadata: seoRes?.data?.seometa || null,
         allclient: clientRes?.data?.clients || [],
       },
+      revalidate: 600, // Revalidate every 10 minutes
     };
-  } catch {
+  } catch (error) {
     return { notFound: true };
   }
 }

@@ -9,6 +9,7 @@ import Link from 'next/link';
 
 const Footer = ({ homeData }) => {
 
+  const currentYear = new Date().getFullYear();
   const casestudy = Array.isArray(homeData?.projects) ? homeData.projects?.[0] : [];
 
   const finalServices = useMemo(() => {
@@ -109,7 +110,7 @@ const Footer = ({ homeData }) => {
               <div className='get-in-touch-block'>
                 <div className='footer-txt'>Get In Touch</div>
                 <ul>
-                  <li><Map size={16} />{homeData?.contactus?.address}</li>
+                  <li><Map size={16} /><div dangerouslySetInnerHTML={{ __html: homeData?.contactus?.address }} /></li>
                   <li><Phone size={16} /> {homeData?.contactus?.phone}</li>
                   <li><Mail size={16} /> {homeData?.contactus?.email}</li>
 
@@ -142,7 +143,9 @@ const Footer = ({ homeData }) => {
                 <ul>
                   {homeData?.certificates?.map((item, index) => (
                     <li className='certificate-icon' key={index}>
+                      <a href={item?.description} target="_blank">
                       <Image width={220} height={90} src={`${env.BACKEND_BASE_URL}${item?.image}`} alt="image" loading="lazy" />
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -193,7 +196,7 @@ const Footer = ({ homeData }) => {
 
           <Row className="d-flex justify-content-center align-items-center">
             <Col xs={12}>
-              <p className='mb-0 white-color'>© 2025 BEAS Consultancy & Services Pvt. Ltd. All Rights Reserved</p>
+              <p className='mb-0 white-color'>© {currentYear} BEAS Consultancy & Services Pvt. Ltd. All Rights Reserved</p>
             </Col>
             {/* <Col xs={12} lg={6} className="text-end">
               <a href='#' className='scroll-top'><ArrowUp size={16} /></a>

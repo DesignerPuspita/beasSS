@@ -288,7 +288,7 @@
   }
 
   .bnr-txt h1 {
-    font-size: 50px;
+    font-size: 45px;
     line-height: 1.25;
     font-weight: 700;
   }
@@ -684,7 +684,11 @@
   .proc-deet {
     flex-direction: column;
   }
-
+  .breadcrumbBg {
+    background-size: cover;
+    min-height: 184px;
+  }
+  .breadcrumbWrap .pageTitle {margin-top: 23px;}
   .proc-img {
     flex: 0 0 100%;
   }
@@ -995,21 +999,79 @@
 
 /* 768-991 */
 @media (max-width: 767.98px) {
+  .process-txt {
+    display: flex;
+    flex-direction: column;
+   } 
+   .tab {
+    width: 100%;
+  }
+  .tabcontent {
+    width: 100%;
+  }
+
+.process-txt .tab {
+    border: 0;
+    display: flex;
+    position: relative;
+    display:none;
+}
+.tab::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #dcdcdc;
+  z-index: 0;
+}
+.tablinks {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;                
+  padding-top: 24px;
+  font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: #9f9f9f;
+}
+.tablinks::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #b7b2b2;
+}
+
+
+  .stat-box p{font-size:16px;}
   .technology-page {
     min-width: 100%;
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
+    margin-top:30px;
   }
-
+  .technology-page > div {
+    flex: 0 0 calc(50% - 8px); 
+    max-width: calc(50% - 8px);
+   }
   .tech-next {
     right: 35%;
-    top: -20px;
+    top: -60px;
   }
 
   .tech-prev {
     left: 40%;
-    top: -20px;
+    top: -60px;
   }
 
   .quote-txt p {

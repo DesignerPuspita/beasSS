@@ -177,15 +177,27 @@ const Page = ({ slug, seometadata }) => {
 };
 
 export default React.memo(Page);
-export async function getServerSideProps({ params }) {
+export async function getStaticPaths() {
+  return {
+    paths: [],
+    fallback: 'blocking',
+  };
+}
+
+export async function getStaticProps({ params }) {
   const { slug } = params;
 
-  const seoRes = await HomeService.seobyslug(slug);
-
-  return {
-    props: {
-      slug,
-      seometadata: seoRes?.data?.seometa || null,
-    },
-  };
+  try {
+      const seoRes = await HomeService.seobyslug(slug);
+      
+      return {
+        props: {
+          slug,
+          seometadata: seoRes?.data?.seometa || null,
+        },
+        revalidate: 600,
+      };
+  } catch (error) {
+      return { notFound: true };
+  }
 }

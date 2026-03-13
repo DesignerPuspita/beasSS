@@ -75,7 +75,7 @@ const Page = ({
     );
 
     setActiveIndex(index);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    //window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   /* ----------------------------------
@@ -276,39 +276,51 @@ export default React.memo(Page);
    SERVER SIDE PROPS (UNCHANGED)
 ====================================== */
 
-export async function getServerSideProps({ params }) {
+export async function getStaticPaths() {
+  return {
+    paths: [],
+    fallback: 'blocking',
+  };
+}
+
+export async function getStaticProps({ params }) {
   const { slug } = params;
 
-  const homeRes = await HomeService.homePage();
-  const homeData = homeRes?.data || null;
+  try {
+    const [homeRes, projectRes, menuRes, seoRes] = await Promise.all([
+      HomeService.homePage(),
+      HomeService.projectPage(),
+      HomeService.menuProjectPage(),
+      HomeService.seobyslug("casestudies")
+    ]);
 
-  const response = await HomeService.projectPage();
-  const projects = response.data?.projects || [];
+    const homeData = homeRes?.data || null;
+    const projects = projectRes?.data?.projects || [];
+    const menucasestudy = menuRes?.data?.casestudy || [];
+    const seometadata = seoRes?.data?.seometa || null;
 
-  const result = await HomeService.menuProjectPage();
-  const menucasestudy = result.data?.casestudy || [];
+    const currentIndex = projects.findIndex(
+      (item) => item.slug.toString() === slug
+    );
 
-  const currentIndex = projects.findIndex(
-    (item) => item.slug.toString() === slug
-  );
+    if (currentIndex === -1) {
+      return { notFound: true };
+    }
 
-  if (currentIndex === -1) {
+    const casestudy = projects[currentIndex];
+
+    return {
+      props: {
+        casestudy,
+        menucasestudy,
+        projects,
+        currentSlug: slug,
+        seometadata,
+        homeData,
+      },
+      revalidate: 600,
+    };
+  } catch (error) {
     return { notFound: true };
   }
-
-  const casestudy = projects[currentIndex];
-
-  const seobyslug = await HomeService.seobyslug("casestudies");
-  const seometadata = seobyslug?.data?.seometa || null;
-
-  return {
-    props: {
-      casestudy,
-      menucasestudy,
-      projects,
-      currentSlug: slug,
-      seometadata,
-      homeData,
-    },
-  };
 }

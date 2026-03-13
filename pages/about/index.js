@@ -19,29 +19,36 @@ const AboutUs = ({ aboutus, commonaboutus, seometadata }) => {
         ? aboutus.description.split(' ').slice(139).join(' ')
         : '';
 
-    // ---- SEO Memoization
-    const seo = useMemo(() => ({
-        title: seometadata?.title || 'About Us',
-        description:
-            seometadata?.description ||
-            'Learn more about Beas and our specialties.',
-        keywords:
-            seometadata?.keyword ||
-            'About Beas, Meet our team, Software Company, Technology, Experts at Beas, Corporate Profile',
-        image: seometadata?.image
-            ? `${env.BACKEND_BASE_URL}${seometadata.image}`
-            : `${env.BACKEND_BASE_URL}${aboutus?.image || ''}`,
-        url: seometadata?.url
-            ? `${env.FRONTEND_BASE_URL}${seometadata.url}`
-            : `${env.FRONTEND_BASE_URL}/about-us`,
-        author:
-            seometadata?.author ||
-            'BEAS Consultancy And Services Private Limited'
-    }), [seometadata, aboutus]);
+
+    const metaTitle = seometadata?.title
+        ? seometadata?.title
+        : `About Us`;
+    const metaKeyword = seometadata?.keyword
+        ? seometadata?.keyword
+        : "About Beas, Meet our team, Software Company, Technology, Experts at Beas, Corporate Profile";
+    const metaDesc = seometadata?.description
+        ? seometadata?.description
+        : "Learn more about Beas and our specialties.";
+    const metaImage = seometadata?.image
+        ? `${env.BACKEND_BASE_URL}${seometadata?.image}`
+        : `${env.BACKEND_BASE_URL}${aboutus?.image}`;
+    const metaUrl = seometadata?.url
+        ? `${env.FRONTEND_BASE_URL}${seometadata?.url}`
+        : `${env.FRONTEND_BASE_URL}about`;
+    const metaAuthor = seometadata?.author
+        ? seometadata?.author
+        : "BEAS Consultancy And Services Private Limited";
 
     return (
         <>
-            <SEO {...seo} />
+            <SEO
+                title={metaTitle}
+                description={metaDesc}
+                keywords={metaKeyword}
+                image={metaImage}
+                url={metaUrl}
+                author={metaAuthor}
+            />
 
             <main>
                 <BreadCrumb
@@ -194,7 +201,7 @@ export async function getStaticProps() {
             HomeService.homePage(),
             HomeService.menuAboutusPage(),
             HomeService.commonaboutusPage(),
-            HomeService.seobyslug('about-us')
+            HomeService.seobyslug('about')
         ]);
 
         return {

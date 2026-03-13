@@ -20,10 +20,6 @@ const nextConfig = {
   },
 
   webpack: (config, { dev, isServer }) => {
-    // Disable Webpack cache only in development mode
-    if (dev) {
-      config.cache = false;
-    }
     return config;
   },
 };

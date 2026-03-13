@@ -81,7 +81,8 @@ const Service = ({ services, service, seometadata }) => {
             <Col>
               <div className="about_texts">
                 <h1>{service?.menu_contents?.short_desc}</h1>
-                <p>{service?.menu_contents?.description}</p>
+                {/* <p>{service?.menu_contents?.description}</p> */}
+                <p dangerouslySetInnerHTML={{ __html: service?.menu_contents?.description }} />
               </div>
             </Col>
           </Row>
@@ -90,19 +91,19 @@ const Service = ({ services, service, seometadata }) => {
           <div className="container">
             <div className="row">
               <div className="col-lg-12">
-                <div className="ser_rea services_sec">
+                <div className="ser_rea services_sec pt-0">
                   {finalServices?.map((item, index) => {
-                    const isEven = index % 2 !== 0;
+                    const isOddRow = index % 2 === 0;
 
                     const description = item?.menu_contents?.description
                       ? item?.menu_contents?.description.split(' ').slice(0, 90).join(' ') + '...'
                       : '';
 
                     return (
-                      <div className="row no-gutters" key={index}>
-                        {isEven ? (
+                      <div className="row no-gutters align-items-center" key={index}>
+                        {isOddRow ? (
                           <>
-                            <div className="col-lg-6 col-12">
+                            <div className="col-lg-6 col-12 order-lg-2 order-2">
                               <div className="services-text">
                                 <h2>{item?.menu_contents?.title}</h2>
                                 <p dangerouslySetInnerHTML={{ __html: description }} />
@@ -114,7 +115,9 @@ const Service = ({ services, service, seometadata }) => {
                                 </Link>
                               </div>
                             </div>
-                            <div className="col-lg-6 col-12">
+
+                            {/* IMAGE */}
+                            <div className="col-lg-6 col-12 order-lg-1 order-1">
                               <div className="mediaimg">
                                 <Image
                                   width={600}
@@ -129,19 +132,8 @@ const Service = ({ services, service, seometadata }) => {
                           </>
                         ) : (
                           <>
-                            <div className="col-lg-6 col-12">
-                              <div className="mediaimg">
-                                <Image
-                                  width={600}
-                                  height={150}
-                                  src={`${env.BACKEND_BASE_URL}assets/img/menu-content/${item?.menu_contents?.image}`}
-                                  alt="image"
-                                  className="img-fluid"
-                                  loading="lazy"
-                                />
-                              </div>
-                            </div>
-                            <div className="col-lg-6 col-12">
+
+                            <div className="col-lg-6 col-12 order-lg-1 order-2">
                               <div className="services-text">
                                 <h2>{item?.menu_contents?.title}</h2>
                                 <p dangerouslySetInnerHTML={{ __html: description }} />
@@ -153,12 +145,27 @@ const Service = ({ services, service, seometadata }) => {
                                 </Link>
                               </div>
                             </div>
+
+                            {/* IMAGE */}
+                            <div className="col-lg-6 col-12 order-lg-2 order-1">
+                              <div className="mediaimg">
+                                <Image
+                                  width={600}
+                                  height={150}
+                                  src={`${env.BACKEND_BASE_URL}assets/img/menu-content/${item?.menu_contents?.image}`}
+                                  alt="image"
+                                  className="img-fluid"
+                                  loading="lazy"
+                                />
+                              </div>
+                            </div>
                           </>
                         )}
                       </div>
                     );
                   })}
                 </div>
+
 
               </div>
             </div>
@@ -200,8 +207,8 @@ export async function getStaticProps() {
 
     return {
       props: {
-        services : serviceRes.data?.services?.children || [],
-        service : serviceRes.data?.services || [],
+        services: serviceRes.data?.services?.children || [],
+        service: serviceRes.data?.services || [],
         seometadata: seoRes?.data?.seometa || null,
         homeData: serviceRes?.data || null
       },
